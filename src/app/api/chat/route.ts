@@ -1,4 +1,4 @@
-import { streamText } from 'ai';
+import { streamText, convertToModelMessages } from 'ai';
 import { getProvider } from '@/lib/providers';
 
 export async function POST(req: Request) {
@@ -6,9 +6,11 @@ export async function POST(req: Request) {
 
   const modelInstance = getProvider(provider, model);
 
+  const modelMessages = await convertToModelMessages(messages);
+
   const result = streamText({
     model: modelInstance,
-    messages,
+    messages: modelMessages,
   });
 
   return result.toTextStreamResponse();
